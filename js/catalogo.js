@@ -41,8 +41,6 @@ const COMPARADORES = {
   ano: (a, b) => a.origem.ano - b.origem.ano || porTitulo(a, b),
 };
 
-// ---------- favoritos (localStorage guarda só texto: JSON.stringify / JSON.parse) ----------
-
 function lerFavoritos() {
   try {
     const salvo = JSON.parse(localStorage.getItem(CHAVE_FAVORITOS) ?? "[]");
@@ -59,8 +57,6 @@ function salvarFavoritos() {
     // localStorage indisponível (modo privado, por exemplo): o site continua funcionando
   }
 }
-
-// ---------- carregamento ----------
 
 async function buscarDados() {
   let resposta;
@@ -114,8 +110,6 @@ function preencherCategorias() {
   seletorCategoria.append(...opcoes);
 }
 
-// ---------- busca, filtro e ordenação ----------
-
 const normalizar = (texto) =>
   String(texto)
     .normalize("NFD")
@@ -147,8 +141,6 @@ function mostrar() {
   resumir(filtrados);
 }
 
-// ---------- resumo com reduce (muda com o filtro) ----------
-
 const numero = (n) => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
 
 function resumir(itens) {
@@ -166,8 +158,6 @@ function resumir(itens) {
   stats.dificil.textContent = `${maisDificil.titulo} (${maisDificil.linguagem}), nível ${maisDificil.dificuldade}`;
   stats.rapido.textContent = `${maisRapido.titulo} (${maisRapido.linguagem}), ${maisRapido.tempoMedio} s`;
 }
-
-// ---------- renderização segura: <template> + textContent ----------
 
 function criarCartao(codigo) {
   const cartao = modelo.content.firstElementChild.cloneNode(true);
@@ -199,9 +189,6 @@ function criarCartao(codigo) {
   return cartao;
 }
 
-// ---------- eventos ----------
-
-// um único ouvinte para todos os botões (delegação de eventos)
 lista.addEventListener("click", (evento) => {
   const botao = evento.target.closest(".fav");
   if (!botao) return;
@@ -213,7 +200,6 @@ lista.addEventListener("click", (evento) => {
   }
   salvarFavoritos();
   mostrar();
-  // a lista foi redesenhada: devolve o foco ao botão (ou à lista, se o cartão sumiu)
   (lista.querySelector(`[data-id="${id}"] .fav`) ?? lista).focus();
 });
 
