@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de códigos por linguagem e dificuldade | PolyglotQuiz</title>
+  <meta name="description" content="Busque, filtre e ordene 15 trechos de código em 9 linguagens, veja o resumo por dificuldade e tempo médio e salve seus favoritos no navegador.">
+  <link rel="canonical" href="https://marcuslol2008.github.io/polyglot/catalogo.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PolyglotQuiz">
+  <meta property="og:title" content="Catálogo de códigos do PolyglotQuiz">
+  <meta property="og:description" content="15 trechos de código em 9 linguagens para buscar, filtrar, ordenar e favoritar.">
+  <meta property="og:image" content="https://marcuslol2008.github.io/polyglot/images/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logotipo PolyglotQuiz com um código em Haskell e quatro opções de linguagem">
+  <meta property="og:url" content="https://marcuslol2008.github.io/polyglot/catalogo.html">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/catalogo.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://marcuslol2008.github.io/polyglot/catalogo.html#pagina",
+        "name": "Catálogo de códigos por linguagem e dificuldade",
+        "description": "Catálogo com 15 trechos de código em 9 linguagens, com busca, filtro, ordenação e favoritos.",
+        "url": "https://marcuslol2008.github.io/polyglot/catalogo.html",
+        "inLanguage": "pt-BR",
+        "dateModified": "2026-12-02",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "PolyglotQuiz",
+          "url": "https://marcuslol2008.github.io/polyglot/"
+        },
+        "breadcrumb": { "@id": "https://marcuslol2008.github.io/polyglot/catalogo.html#caminho" },
+        "mainEntity": { "@id": "https://marcuslol2008.github.io/polyglot/catalogo.html#dados" }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://marcuslol2008.github.io/polyglot/catalogo.html#dados",
+        "name": "Catálogo de códigos do PolyglotQuiz",
+        "description": "Trechos de código em 9 linguagens, com categoria, dificuldade, tempo médio de resposta e origem da linguagem.",
+        "inLanguage": "pt-BR",
+        "keywords": ["linguagens de programação", "código", "quiz", "sintaxe"],
+        "distribution": {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://marcuslol2008.github.io/polyglot/dados.json"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://marcuslol2008.github.io/polyglot/catalogo.html#caminho",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Início",
+            "item": "https://marcuslol2008.github.io/polyglot/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Catálogo",
+            "item": "https://marcuslol2008.github.io/polyglot/catalogo.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <p class="site-name"><a href="index.html">Polyglot<span>Quiz</span></a></p>
+    <p class="tagline">O jogo do <strong>Adivinhe a Linguagem</strong>: veja o código, escolha a linguagem e suba no ranking.</p>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="index.html#desafio">Desafio</a></li>
+        <li><a href="index.html#ranking">Ranking</a></li>
+        <li><a href="index.html#curiosidades">Curiosidades</a></li>
+        <li><a href="linguagens.html">Linguagens</a></li>
+        <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <main id="conteudo">
+
+      <nav class="breadcrumb" aria-label="Você está em">
+        <ol>
+          <li><a href="index.html">Início</a></li>
+          <li aria-current="page">Catálogo</li>
+        </ol>
+      </nav>
+
+      <h1>Catálogo de códigos</h1>
+      <p>
+        Aqui ficam os <strong>trechos de código</strong> que alimentam o quiz. Busque por texto,
+        filtre por categoria, ordene do jeito que preferir e marque seus <em>favoritos</em>: eles
+        continuam salvos neste navegador quando você volta.
+      </p>
+
+      <noscript>
+        <p class="aviso aviso-erro">
+          Este catálogo precisa de JavaScript para carregar os códigos. Ative o JavaScript no navegador e recarregue a página.
+        </p>
+      </noscript>
+
+      <section id="filtro" aria-labelledby="titulo-filtro">
+        <h2 id="titulo-filtro">Buscar, filtrar e ordenar</h2>
+        <form id="filtros" role="search" aria-label="Filtros do catálogo">
+          <fieldset>
+            <legend>Filtros do catálogo</legend>
+            <div class="form-row">
+              <div class="field">
+                <label for="busca">Buscar por texto</label>
+                <input type="search" id="busca" name="busca" placeholder="linguagem, título, criador ou pista" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="categoria">Categoria</label>
+                <select id="categoria" name="categoria">
+                  <option value="">Todas as categorias</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="ordem">Ordenar por</label>
+                <select id="ordem" name="ordem">
+                  <option value="titulo">Título (A a Z)</option>
+                  <option value="linguagem">Linguagem (A a Z)</option>
+                  <option value="dificuldade-asc">Dificuldade (menor primeiro)</option>
+                  <option value="dificuldade-desc">Dificuldade (maior primeiro)</option>
+                  <option value="tempo">Tempo médio (menor primeiro)</option>
+                  <option value="ano">Ano da linguagem (mais antiga primeiro)</option>
+                </select>
+              </div>
+              <div class="field">
+                <div class="option">
+                  <input type="checkbox" id="so-favoritos" name="soFavoritos">
+                  <label for="so-favoritos">Mostrar só favoritos</label>
+                </div>
+              </div>
+            </div>
+            <button type="reset">Limpar filtros</button>
+          </fieldset>
+        </form>
+      </section>
+
+      <section id="resumo" aria-labelledby="titulo-resumo">
+        <h2 id="titulo-resumo">Resumo do filtro atual</h2>
+        <dl class="stats">
+          <div>
+            <dt>Dificuldade média</dt>
+            <dd id="stat-dificuldade">—</dd>
+          </div>
+          <div>
+            <dt>Tempo médio</dt>
+            <dd id="stat-tempo">—</dd>
+          </div>
+          <div>
+            <dt>Mais difícil</dt>
+            <dd id="stat-dificil">—</dd>
+          </div>
+          <div>
+            <dt>Mais rápido</dt>
+            <dd id="stat-rapido">—</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="codigos" aria-labelledby="titulo-codigos">
+        <h2 id="titulo-codigos">Códigos</h2>
+        <p id="contador" role="status" aria-live="polite"></p>
+        <p id="erro" class="aviso aviso-erro" role="alert" hidden></p>
+        <p id="vazio" class="aviso" hidden>
+          Nenhum código encontrado com esses filtros. Tente outra busca ou use o botão “Limpar filtros”.
+        </p>
+        <ul id="lista" class="grade" tabindex="-1" aria-labelledby="titulo-codigos"></ul>
+      </section>
+
+      <template id="tpl-codigo">
+        <li class="cartao">
+          <h3 class="cartao-titulo"></h3>
+          <p class="cartao-meta"><span class="linguagem"></span> · <span class="categoria"></span></p>
+          <pre><code class="codigo"></code></pre>
+          <ul class="pistas"></ul>
+          <p class="origem"></p>
+          <p class="nivel"></p>
+          <button type="button" class="fav" aria-pressed="false"></button>
+        </li>
+      </template>
+
+    </main>
+
+    <aside>
+      <h2>Sobre os dados</h2>
+      <p>
+        Os códigos vêm de um arquivo <strong>JSON</strong> carregado pela página com
+        <code>fetch</code>. Você pode
+        <a href="dados.json">abrir o arquivo dados.json</a> para ver a estrutura.
+      </p>
+      <ul class="aside-links">
+        <li><a href="linguagens.html">Aprender as pistas de cada linguagem</a></li>
+        <li><a href="index.html#desafio">Jogar o desafio da rodada</a></li>
+        <li><a href="sobre.html#pontuacao">Ver a tabela de pontuação</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <address>
+      Contato: <a href="mailto:contato@polyglotquiz.example">contato@polyglotquiz.example</a>
+    </address>
+    <p>
+      <a href="linguagens.html">Guia de linguagens</a> ·
+      <a href="sobre.html">Sobre o PolyglotQuiz</a> ·
+      <a href="index.html">Voltar para a página inicial</a>
+    </p>
+    <p>
+      PolyglotQuiz, projeto de HTML, CSS e JavaScript. Atualizado em
+      <time datetime="2026-12-02">2 de dezembro de 2026</time>.
+    </p>
+  </footer>
+</body>
+</html>

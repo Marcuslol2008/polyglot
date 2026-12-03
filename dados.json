@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "titulo": "Fatorial recursivo",
+    "linguagem": "Python",
+    "categoria": "Matemática",
+    "dificuldade": 1,
+    "tempoMedio": 8,
+    "recursivo": true,
+    "pistas": [
+      "Dois-pontos no fim da linha e recuo marcando o bloco",
+      "Palavras-chave em inglês: def, return, if e else"
+    ],
+    "origem": {
+      "ano": 1991,
+      "criador": "Guido van Rossum"
+    },
+    "codigo": "def fatorial(n):\n    return 1 if n <= 1 else n * fatorial(n - 1)"
+  },
+  {
+    "id": 2,
+    "titulo": "Fatorial com casamento de padrões",
+    "linguagem": "Haskell",
+    "categoria": "Matemática",
+    "dificuldade": 3,
+    "tempoMedio": 14,
+    "recursivo": true,
+    "pistas": [
+      "Assinatura de tipos com :: e seta ->",
+      "Um caso para o zero e outro para os demais números"
+    ],
+    "origem": {
+      "ano": 1990,
+      "criador": "Comitê acadêmico"
+    },
+    "codigo": "fatorial :: Integer -> Integer\nfatorial 0 = 1\nfatorial n = n * fatorial (n - 1)"
+  },
+  {
+    "id": 3,
+    "titulo": "Fatorial com função seta",
+    "linguagem": "JavaScript",
+    "categoria": "Matemática",
+    "dificuldade": 2,
+    "tempoMedio": 10,
+    "recursivo": true,
+    "pistas": [
+      "const e a função seta =>",
+      "Operador ternário ? :"
+    ],
+    "origem": {
+      "ano": 1995,
+      "criador": "Brendan Eich"
+    },
+    "codigo": "const fatorial = (n) => (n <= 1 ? 1 : n * fatorial(n - 1));"
+  },
+  {
+    "id": 4,
+    "titulo": "Fatorial em C com ternário",
+    "linguagem": "C",
+    "categoria": "Matemática",
+    "dificuldade": 2,
+    "tempoMedio": 11,
+    "recursivo": true,
+    "pistas": [
+      "Tipo de retorno antes do nome da função",
+      "Chaves delimitam o bloco e há ponto e vírgula no fim"
+    ],
+    "origem": {
+      "ano": 1972,
+      "criador": "Dennis Ritchie"
+    },
+    "codigo": "int fatorial(int n) {\n    return n <= 1 ? 1 : n * fatorial(n - 1);\n}"
+  },
+  {
+    "id": 5,
+    "titulo": "Inverter texto com fatiamento",
+    "linguagem": "Python",
+    "categoria": "Texto",
+    "dificuldade": 2,
+    "tempoMedio": 9,
+    "recursivo": false,
+    "pistas": [
+      "A fatia [::-1] percorre o texto de trás para frente",
+      "def e dois-pontos"
+    ],
+    "origem": {
+      "ano": 1991,
+      "criador": "Guido van Rossum"
+    },
+    "codigo": "def inverter(texto):\n    return texto[::-1]"
+  },
+  {
+    "id": 6,
+    "titulo": "Inverter texto com spread",
+    "linguagem": "JavaScript",
+    "categoria": "Texto",
+    "dificuldade": 2,
+    "tempoMedio": 12,
+    "recursivo": false,
+    "pistas": [
+      "[...texto] espalha os caracteres numa lista",
+      "Métodos encadeados com ponto"
+    ],
+    "origem": {
+      "ano": 1995,
+      "criador": "Brendan Eich"
+    },
+    "codigo": "const inverter = (texto) => [...texto].reverse().join(\"\");"
+  },
+  {
+    "id": 7,
+    "titulo": "Inverter texto com reverse",
+    "linguagem": "Haskell",
+    "categoria": "Texto",
+    "dificuldade": 3,
+    "tempoMedio": 13,
+    "recursivo": false,
+    "pistas": [
+      "Assinatura String -> String",
+      "Definição sem parâmetros, no estilo point-free"
+    ],
+    "origem": {
+      "ano": 1990,
+      "criador": "Comitê acadêmico"
+    },
+    "codigo": "inverter :: String -> String\ninverter = reverse"
+  },
+  {
+    "id": 8,
+    "titulo": "Inverter texto em uma linha",
+    "linguagem": "Perl",
+    "categoria": "Texto",
+    "dificuldade": 3,
+    "tempoMedio": 18,
+    "recursivo": false,
+    "pistas": [
+      "print e scalar reverse",
+      "Aspas duplas e \\n para a quebra de linha"
+    ],
+    "origem": {
+      "ano": 1987,
+      "criador": "Larry Wall"
+    },
+    "codigo": "print scalar reverse(\"PolyglotQuiz\"), \"\\n\";"
+  },
+  {
+    "id": 9,
+    "titulo": "Soma dos pares com expressão geradora",
+    "linguagem": "Python",
+    "categoria": "Listas e laços",
+    "dificuldade": 2,
+    "tempoMedio": 12,
+    "recursivo": false,
+    "pistas": [
+      "Expressão geradora dentro de sum()",
+      "range(10) vai de 0 a 9"
+    ],
+    "origem": {
+      "ano": 1991,
+      "criador": "Guido van Rossum"
+    },
+    "codigo": "print(sum(n for n in range(10) if n % 2 == 0))"
+  },
+  {
+    "id": 10,
+    "titulo": "Soma dos pares com filter e reduce",
+    "linguagem": "JavaScript",
+    "categoria": "Listas e laços",
+    "dificuldade": 3,
+    "tempoMedio": 16,
+    "recursivo": false,
+    "pistas": [
+      "filter e reduce encadeados",
+      "Array(10).keys() gera os números de 0 a 9"
+    ],
+    "origem": {
+      "ano": 1995,
+      "criador": "Brendan Eich"
+    },
+    "codigo": "console.log([...Array(10).keys()].filter((n) => n % 2 === 0).reduce((a, b) => a + b, 0));"
+  },
+  {
+    "id": 11,
+    "titulo": "Soma dos pares com compreensão de listas",
+    "linguagem": "Haskell",
+    "categoria": "Listas e laços",
+    "dificuldade": 3,
+    "tempoMedio": 15,
+    "recursivo": false,
+    "pistas": [
+      "Lista por compreensão: [n | n <- ...]",
+      "Intervalo escrito como [0 .. 9]"
+    ],
+    "origem": {
+      "ano": 1990,
+      "criador": "Comitê acadêmico"
+    },
+    "codigo": "main = print (sum [n | n <- [0 .. 9], even n])"
+  },
+  {
+    "id": 12,
+    "titulo": "Soma dos pares com select",
+    "linguagem": "Ruby",
+    "categoria": "Listas e laços",
+    "dificuldade": 2,
+    "tempoMedio": 12,
+    "recursivo": false,
+    "pistas": [
+      "&:even? é um atalho para chamar um método",
+      "O intervalo 0...10 não inclui o 10"
+    ],
+    "origem": {
+      "ano": 1995,
+      "criador": "Yukihiro Matsumoto"
+    },
+    "codigo": "soma = (0...10).select(&:even?).sum\nputs soma"
+  },
+  {
+    "id": 13,
+    "titulo": "Contagem regressiva com for",
+    "linguagem": "Bash",
+    "categoria": "Listas e laços",
+    "dificuldade": 2,
+    "tempoMedio": 10,
+    "recursivo": false,
+    "pistas": [
+      "for ... in ... do ... done",
+      "Variável usada como \"$i\" dentro do echo"
+    ],
+    "origem": {
+      "ano": 1989,
+      "criador": "Brian Fox"
+    },
+    "codigo": "for i in 5 4 3 2 1; do\n  echo \"$i\"\ndone\necho \"Fogo!\""
+  },
+  {
+    "id": 14,
+    "titulo": "Hello World em Brainfuck",
+    "linguagem": "Brainfuck",
+    "categoria": "Esotéricas",
+    "dificuldade": 5,
+    "tempoMedio": 40,
+    "recursivo": false,
+    "pistas": [
+      "Apenas 8 símbolos: > < + - . , [ ]",
+      "Sem letras, sem nomes e sem números"
+    ],
+    "origem": {
+      "ano": 1993,
+      "criador": "Urban Müller"
+    },
+    "codigo": "++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++."
+  },
+  {
+    "id": 15,
+    "titulo": "Hello World em LOLCODE",
+    "linguagem": "LOLCODE",
+    "categoria": "Esotéricas",
+    "dificuldade": 4,
+    "tempoMedio": 25,
+    "recursivo": false,
+    "pistas": [
+      "Palavras em caixa alta, como HAI e KTHXBYE",
+      "VISIBLE imprime na tela"
+    ],
+    "origem": {
+      "ano": 2007,
+      "criador": "Adam Lindsay"
+    },
+    "codigo": "HAI 1.2\n  VISIBLE \"HAI, MUNDO!\"\nKTHXBYE"
+  }
+]
