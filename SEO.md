@@ -9,6 +9,7 @@ Site: https://marcuslol2008.github.io/polyglot/
 | Início | `https://marcuslol2008.github.io/polyglot/` | Quiz, ranking, curiosidades e contato |
 | Linguagens | `https://marcuslol2008.github.io/polyglot/linguagens.html` | Guia com o mesmo código em Python, Haskell, JavaScript e Brainfuck |
 | Sobre | `https://marcuslol2008.github.io/polyglot/sobre.html` | Pontuação, conquistas e próximas etapas |
+| Catálogo (Atividade 3) | `https://marcuslol2008.github.io/polyglot/catalogo.html` | Catálogo de códigos carregado de `dados.json`, com busca, filtro, ordenação e favoritos |
 
 Os nomes dos arquivos são curtos, em minúsculas e descritivos, sem parâmetros na URL.
 
@@ -19,6 +20,7 @@ Os nomes dos arquivos são curtos, em minúsculas e descritivos, sem parâmetros
 | Início | PolyglotQuiz: adivinhe a linguagem de programação do código (59) | 138 |
 | Linguagens | Como reconhecer linguagens de programação \| PolyglotQuiz (56) | 139 |
 | Sobre | Sobre o jogo, pontuação e conquistas \| PolyglotQuiz (51) | 142 |
+| Catálogo | Catálogo de códigos por linguagem e dificuldade \| PolyglotQuiz (62) | 142 |
 
 - Cada título e cada descrição é único e descreve o assunto da própria página.
 - `<link rel="canonical">` com URL absoluta, igual ao `og:url` e ao endereço do `sitemap.xml`.
@@ -36,6 +38,7 @@ Os nomes dos arquivos são curtos, em minúsculas e descritivos, sem parâmetros
 | Início | `WebSite` |
 | Linguagens | `CollectionPage` com `ItemList` de `ComputerLanguage` e `BreadcrumbList` |
 | Sobre | `AboutPage` com `BreadcrumbList` |
+| Catálogo | `CollectionPage` com `Dataset` (aponta para o `dados.json`) e `BreadcrumbList` |
 
 O JSON está dentro do `<head>` de cada página, em `<script type="application/ld+json">`. Conferi que o JSON é sintaticamente válido.
 
@@ -53,10 +56,14 @@ Validação no [validator.schema.org](https://validator.schema.org/):
 
 ![Validação do JSON-LD da página Sobre](prints/schema-sobre.png)
 
+**Catálogo**
+
+![Validação do JSON-LD da página Catálogo](prints/schema-catalogo.png)
+
 ## 4. robots.txt e sitemap.xml
 
 - `robots.txt` na raiz do repositório, com `User-agent: *`, `Disallow: /polyglot/prints/` (a pasta só tem o print do validador) e a linha `Sitemap:` com URL absoluta.
-- `sitemap.xml` na raiz, com as 3 páginas, URLs absolutas iguais aos canonicals e `lastmod` real.
+- `sitemap.xml` na raiz, com as 4 páginas, URLs absolutas iguais aos canonicals e `lastmod` real.
 - Observação: como o site é um GitHub Pages de projeto (`usuario.github.io/polyglot/`), o buscador só lê o `robots.txt` da raiz do domínio. O arquivo fica no repositório pelo requisito da atividade, e o sitemap pode ser enviado pelo Google Search Console.
 
 ## 5. Imagens, URLs e links internos
