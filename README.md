@@ -164,3 +164,8 @@ O quiz que era só uma ideia na Atividade 1 agora funciona na seção **Desafio 
 
 ![Quiz com um código misterioso e quatro opções](prints/a4-quiz.png)
 
+### Validação Lighthouse
+
+As notas do Lighthouse (as 4 categorias) desta versão estão em [SEO.md](SEO.md).
+
+![Lighthouse da versão final](prints/lighthouse-atividade4.png)

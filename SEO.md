@@ -97,4 +97,13 @@ O que mudou:
 2. Canonical e meta description únicos por página: itens da auditoria de SEO.
 3. Links com texto descritivo e imagens com `alt`, `width` e `height`.
 
+## 7. Lighthouse da versão final
 
+| Categoria | Nota |
+|---|---|
+| Desempenho | 100 |
+| Acessibilidade | 100 |
+| Boas práticas | 100 |
+| SEO | 100 |
+
+O que foi feito pensando na acessibilidade: contraste conferido nos dois temas, foco visível, `aria-expanded`, `aria-pressed` e `aria-invalid` para o estado, mensagens com `aria-live`, `<dialog>` nativo (prende o foco e fecha com Esc) e formulário com `label` e `aria-describedby`.
