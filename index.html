@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,6 +21,9 @@
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/quiz.js"></script>
 
   <script type="application/ld+json">
   {
@@ -38,9 +41,19 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
-    <h1>Polyglot<span>Quiz</span></h1>
+    <div class="topo">
+      <h1>Polyglot<span>Quiz</span></h1>
+      <div class="acoes">
+        <button type="button" id="btn-menu" class="btn-menu" aria-expanded="false" aria-controls="menu" hidden>
+          <span aria-hidden="true">☰</span> Menu
+        </button>
+        <button type="button" id="btn-tema" class="btn-tema" aria-pressed="true" hidden>
+          Tema escuro
+        </button>
+      </div>
+    </div>
     <p class="tagline">O jogo do <strong>Adivinhe a Linguagem</strong>: veja o código, escolha a linguagem e suba no ranking.</p>
-    <nav class="main-nav" aria-label="Navegação principal">
+    <nav id="menu" class="main-nav" aria-label="Navegação principal">
       <ul>
         <li><a href="index.html" aria-current="page">Início</a></li>
         <li><a href="#desafio">Desafio</a></li>
@@ -76,44 +89,56 @@
         </p>
       </section>
 
-      <section id="desafio">
-        <h2>Desafio da rodada</h2>
-        <p>Qual é a linguagem deste código? Ele calcula o fatorial de um número.</p>
-        <pre><code>fatorial :: Integer -&gt; Integer
-fatorial 0 = 1
-fatorial n = n * fatorial (n - 1)</code></pre>
+      <section id="desafio" aria-labelledby="titulo-desafio">
+        <h2 id="titulo-desafio">Desafio da rodada</h2>
+        <p>
+          Cada partida tem 5 códigos sorteados do <a href="catalogo.html">catálogo</a>. Quanto mais
+          rápido o acerto, mais pontos. Veja a <a href="sobre.html#pontuacao">tabela de pontuação</a>.
+        </p>
 
-        <form action="#" method="post">
-          <fieldset>
-            <legend>Escolha a linguagem</legend>
-            <div class="option">
-              <input type="radio" id="op-python" name="linguagem" value="python" required>
-              <label for="op-python">Python</label>
+        <noscript>
+          <p class="aviso aviso-erro">O quiz precisa de JavaScript. Ative o JavaScript no navegador e recarregue a página.</p>
+        </noscript>
+        <p id="quiz-status" class="aviso" role="status">Carregando o quiz…</p>
+
+        <div id="quiz" hidden>
+          <p id="quiz-progresso" class="quiz-progresso"></p>
+          <h3 id="quiz-titulo">Código misterioso</h3>
+          <pre><code id="quiz-codigo"></code></pre>
+
+          <form id="quiz-form">
+            <fieldset>
+              <legend>Qual é a linguagem deste código?</legend>
+              <div id="quiz-opcoes"></div>
+            </fieldset>
+            <button type="submit">Responder</button>
+          </form>
+          <p id="quiz-feedback" class="feedback" role="status" aria-live="polite"></p>
+          <button type="button" id="quiz-proximo" hidden>Próximo código</button>
+        </div>
+
+        <div id="quiz-fim" hidden>
+          <h3>Fim da partida</h3>
+          <p id="quiz-resultado" role="status" aria-live="polite"></p>
+          <form id="quiz-nome-form" novalidate>
+            <div class="field">
+              <label for="quiz-nome">Seu nome para o ranking</label>
+              <input type="text" id="quiz-nome" name="nome" minlength="2" maxlength="20" autocomplete="nickname" required aria-describedby="quiz-nome-erro">
+              <p id="quiz-nome-erro" class="erro-campo" hidden></p>
             </div>
-            <div class="option">
-              <input type="radio" id="op-haskell" name="linguagem" value="haskell">
-              <label for="op-haskell">Haskell</label>
-            </div>
-            <div class="option">
-              <input type="radio" id="op-ocaml" name="linguagem" value="ocaml">
-              <label for="op-ocaml">OCaml</label>
-            </div>
-            <div class="option">
-              <input type="radio" id="op-elixir" name="linguagem" value="elixir">
-              <label for="op-elixir">Elixir</label>
-            </div>
-          </fieldset>
-          <button type="submit">Responder</button>
-        </form>
+            <button type="submit">Salvar no ranking</button>
+          </form>
+          <button type="button" id="quiz-reiniciar" class="secundario">Jogar de novo</button>
+        </div>
       </section>
 
       <section id="ranking">
         <h2>Ranking e conquistas</h2>
-        <p>Ranking de exemplo.</p>
+        <p>Os cinco melhores deste navegador. Jogue uma partida e salve sua pontuação para aparecer aqui.</p>
 
         <div class="table-wrap">
           <table>
-            <caption>Top 5 jogadores (dados de exemplo)</caption>
+            <caption>Top 5 jogadores (os nomes de exemplo ficam até você superá-los)</caption>
             <thead>
               <tr>
                 <th scope="col">Posição</th>
@@ -123,7 +148,7 @@ fatorial n = n * fatorial (n - 1)</code></pre>
                 <th scope="col">Última partida</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="ranking-corpo">
               <tr>
                 <th scope="row">1º</th>
                 <td>Ada</td>
@@ -164,11 +189,11 @@ fatorial n = n * fatorial (n - 1)</code></pre>
         </div>
 
         <h3>Conquistas</h3>
-        <ul class="achievements">
-          <li><strong>Primeiro passo:</strong> acertou o primeiro código.</li>
-          <li><strong>Relâmpago:</strong> acertou em menos de 5 segundos.</li>
-          <li><strong>Funcional:</strong> acertou um código em Haskell.</li>
-          <li><strong>Mente aberta:</strong> acertou um código em Brainfuck.</li>
+        <ul class="achievements" id="lista-conquistas">
+          <li data-conquista="primeiro-passo" data-conquistada="false"><strong>Primeiro passo:</strong> acertou o primeiro código. <span class="selo">Bloqueada</span></li>
+          <li data-conquista="relampago" data-conquistada="false"><strong>Relâmpago:</strong> acertou em menos de 5 segundos. <span class="selo">Bloqueada</span></li>
+          <li data-conquista="funcional" data-conquistada="false"><strong>Funcional:</strong> acertou um código em Haskell. <span class="selo">Bloqueada</span></li>
+          <li data-conquista="mente-aberta" data-conquistada="false"><strong>Mente aberta:</strong> acertou um código em Brainfuck. <span class="selo">Bloqueada</span></li>
         </ul>
       </section>
 
@@ -229,40 +254,56 @@ fatorial n = n * fatorial (n - 1)</code></pre>
         <h2>Contato</h2>
         <p>Tem uma sugestão de código misterioso para o quiz? Mande para a gente.</p>
 
-        <form action="#" method="post">
+        <form id="form-contato" data-validar data-guardar="polyglotquiz:mensagens" novalidate>
           <fieldset>
             <legend>Seus dados</legend>
             <div class="form-row">
               <div class="field">
                 <label for="nome">Nome completo</label>
-                <input type="text" id="nome" name="nome" autocomplete="name" required>
+                <input type="text" id="nome" name="nome" autocomplete="name" required minlength="3" maxlength="60"
+                  pattern="[A-Za-zÀ-ÿ' ]+" data-erro-padrao="Use apenas letras e espaços." aria-describedby="erro-nome">
+                <p class="erro-campo" id="erro-nome" data-erro-de="nome" hidden></p>
               </div>
               <div class="field">
                 <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" autocomplete="email" required>
+                <input type="email" id="email" name="email" autocomplete="email" required
+                  data-erro-tipo="Digite um e-mail válido, como nome@exemplo.com." aria-describedby="erro-email">
+                <p class="erro-campo" id="erro-email" data-erro-de="email" hidden></p>
               </div>
             </div>
             <div class="field">
               <label for="perfil">Perfil no GitHub <span class="hint">Opcional</span></label>
-              <input type="url" id="perfil" name="perfil" placeholder="https://github.com/seu-usuario">
+              <input type="url" id="perfil" name="perfil" placeholder="https://github.com/seu-usuario"
+                pattern="https://github\.com/.+" data-erro-padrao="Use o endereço completo, começando com https://github.com/"
+                data-erro-tipo="Digite um endereço completo, como https://github.com/seu-usuario" aria-describedby="erro-perfil">
+              <p class="erro-campo" id="erro-perfil" data-erro-de="perfil" hidden></p>
             </div>
           </fieldset>
 
           <fieldset>
             <legend>Sua sugestão</legend>
-            <div class="field">
-              <label for="linguagem-favorita">Linguagem da sugestão</label>
-              <select id="linguagem-favorita" name="linguagem-favorita">
-                <option value="">Selecione</option>
-                <option value="python">Python</option>
-                <option value="haskell">Haskell</option>
-                <option value="brainfuck">Brainfuck</option>
-                <option value="outra">Outra</option>
-              </select>
+            <div class="form-row">
+              <div class="field">
+                <label for="linguagem-favorita">Linguagem da sugestão</label>
+                <select id="linguagem-favorita" name="linguagem-favorita" required aria-describedby="erro-linguagem-favorita">
+                  <option value="">Selecione</option>
+                  <option value="python">Python</option>
+                  <option value="haskell">Haskell</option>
+                  <option value="brainfuck">Brainfuck</option>
+                  <option value="outra">Outra</option>
+                </select>
+                <p class="erro-campo" id="erro-linguagem-favorita" data-erro-de="linguagem-favorita" hidden></p>
+              </div>
+              <div class="field">
+                <label for="qtd-linguagens">Quantas linguagens você já usou? <span class="hint">De 1 a 50</span></label>
+                <input type="number" id="qtd-linguagens" name="qtd-linguagens" min="1" max="50" step="1" inputmode="numeric" required aria-describedby="erro-qtd-linguagens">
+                <p class="erro-campo" id="erro-qtd-linguagens" data-erro-de="qtd-linguagens" hidden></p>
+              </div>
             </div>
             <div class="field">
-              <label for="mensagem">Mensagem</label>
-              <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+              <label for="mensagem">Mensagem <span class="hint">De 10 a 500 caracteres</span></label>
+              <textarea id="mensagem" name="mensagem" rows="5" required minlength="10" maxlength="500" aria-describedby="erro-mensagem"></textarea>
+              <p class="erro-campo" id="erro-mensagem" data-erro-de="mensagem" hidden></p>
             </div>
             <div class="option">
               <input type="checkbox" id="novidades" name="novidades">
@@ -271,6 +312,7 @@ fatorial n = n * fatorial (n - 1)</code></pre>
           </fieldset>
 
           <button type="submit">Enviar mensagem</button>
+          <output id="msg" for="nome email perfil linguagem-favorita qtd-linguagens mensagem" aria-live="polite"></output>
         </form>
       </section>
 
@@ -299,8 +341,8 @@ fatorial n = n * fatorial (n - 1)</code></pre>
       <a href="catalogo.html">Catálogo de códigos</a>
     </p>
     <p>
-      PolyglotQuiz, projeto de HTML e CSS. Atualizado em
-      <time datetime="2026-12-02">2 de dezembro de 2026</time>.
+      PolyglotQuiz, projeto de HTML, CSS e JavaScript. Atualizado em
+      <time datetime="2026-12-03">3 de dezembro de 2026</time>.
     </p>
   </footer>
 </body>

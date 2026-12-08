@@ -96,3 +96,5 @@ O que mudou:
 1. Favicon: tira o erro 404 do console, que reprovava Boas práticas.
 2. Canonical e meta description únicos por página: itens da auditoria de SEO.
 3. Links com texto descritivo e imagens com `alt`, `width` e `height`.
+
+

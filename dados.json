@@ -15,6 +15,7 @@
       "ano": 1991,
       "criador": "Guido van Rossum"
     },
+    "imagem": "images/lang-python.svg",
     "codigo": "def fatorial(n):\n    return 1 if n <= 1 else n * fatorial(n - 1)"
   },
   {
@@ -33,6 +34,7 @@
       "ano": 1990,
       "criador": "Comitê acadêmico"
     },
+    "imagem": "images/lang-haskell.svg",
     "codigo": "fatorial :: Integer -> Integer\nfatorial 0 = 1\nfatorial n = n * fatorial (n - 1)"
   },
   {
@@ -51,6 +53,7 @@
       "ano": 1995,
       "criador": "Brendan Eich"
     },
+    "imagem": "images/lang-javascript.svg",
     "codigo": "const fatorial = (n) => (n <= 1 ? 1 : n * fatorial(n - 1));"
   },
   {
@@ -69,6 +72,7 @@
       "ano": 1972,
       "criador": "Dennis Ritchie"
     },
+    "imagem": "images/lang-c.svg",
     "codigo": "int fatorial(int n) {\n    return n <= 1 ? 1 : n * fatorial(n - 1);\n}"
   },
   {
@@ -87,6 +91,7 @@
       "ano": 1991,
       "criador": "Guido van Rossum"
     },
+    "imagem": "images/lang-python.svg",
     "codigo": "def inverter(texto):\n    return texto[::-1]"
   },
   {
@@ -105,6 +110,7 @@
       "ano": 1995,
       "criador": "Brendan Eich"
     },
+    "imagem": "images/lang-javascript.svg",
     "codigo": "const inverter = (texto) => [...texto].reverse().join(\"\");"
   },
   {
@@ -123,6 +129,7 @@
       "ano": 1990,
       "criador": "Comitê acadêmico"
     },
+    "imagem": "images/lang-haskell.svg",
     "codigo": "inverter :: String -> String\ninverter = reverse"
   },
   {
@@ -141,6 +148,7 @@
       "ano": 1987,
       "criador": "Larry Wall"
     },
+    "imagem": "images/lang-perl.svg",
     "codigo": "print scalar reverse(\"PolyglotQuiz\"), \"\\n\";"
   },
   {
@@ -159,6 +167,7 @@
       "ano": 1991,
       "criador": "Guido van Rossum"
     },
+    "imagem": "images/lang-python.svg",
     "codigo": "print(sum(n for n in range(10) if n % 2 == 0))"
   },
   {
@@ -177,6 +186,7 @@
       "ano": 1995,
       "criador": "Brendan Eich"
     },
+    "imagem": "images/lang-javascript.svg",
     "codigo": "console.log([...Array(10).keys()].filter((n) => n % 2 === 0).reduce((a, b) => a + b, 0));"
   },
   {
@@ -195,6 +205,7 @@
       "ano": 1990,
       "criador": "Comitê acadêmico"
     },
+    "imagem": "images/lang-haskell.svg",
     "codigo": "main = print (sum [n | n <- [0 .. 9], even n])"
   },
   {
@@ -213,6 +224,7 @@
       "ano": 1995,
       "criador": "Yukihiro Matsumoto"
     },
+    "imagem": "images/lang-ruby.svg",
     "codigo": "soma = (0...10).select(&:even?).sum\nputs soma"
   },
   {
@@ -231,6 +243,7 @@
       "ano": 1989,
       "criador": "Brian Fox"
     },
+    "imagem": "images/lang-bash.svg",
     "codigo": "for i in 5 4 3 2 1; do\n  echo \"$i\"\ndone\necho \"Fogo!\""
   },
   {
@@ -249,6 +262,7 @@
       "ano": 1993,
       "criador": "Urban Müller"
     },
+    "imagem": "images/lang-brainfuck.svg",
     "codigo": "++++++++[>++++[>++>+++>+++>+<<<<-]>+>+>->>+[<]<-]>>.>---.+++++++..+++.>>.<-.<.+++.------.--------.>>+.>++."
   },
   {
@@ -267,6 +281,7 @@
       "ano": 2007,
       "criador": "Adam Lindsay"
     },
+    "imagem": "images/lang-lolcode.svg",
     "codigo": "HAI 1.2\n  VISIBLE \"HAI, MUNDO!\"\nKTHXBYE"
   }
 ]

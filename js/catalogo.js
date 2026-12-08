@@ -1,15 +1,5 @@
-"use strict";
+import { lerJSON, salvarJSON, carregarCodigos, nivelDe, ROTULO_NIVEL } from "./util.js";
 
-/*
-  Catálogo de códigos do PolyglotQuiz (Atividade 3).
-  - Carrega dados.json com fetch + async/await, verificando r.ok.
-  - Desenha os cartões com <template> + textContent: os dados entram sempre como texto puro.
-  - Busca por texto, filtro por categoria (gerado a partir dos dados) e ordenação.
-  - Resumo calculado com reduce, que muda junto com o filtro.
-  - Favoritos salvos com JSON.stringify no localStorage e restaurados ao abrir.
-*/
-
-const URL_DADOS = "dados.json";
 const CHAVE_FAVORITOS = "polyglotquiz:favoritos";
 
 const form = document.querySelector("#filtros");
@@ -20,6 +10,8 @@ const modelo = document.querySelector("#tpl-codigo");
 const contador = document.querySelector("#contador");
 const avisoErro = document.querySelector("#erro");
 const avisoVazio = document.querySelector("#vazio");
+const filtrosNivel = document.querySelector("#filtro-nivel");
+const dialogo = document.querySelector("#detalhe");
 const stats = {
   dificuldade: document.querySelector("#stat-dificuldade"),
   tempo: document.querySelector("#stat-tempo"),
@@ -28,6 +20,7 @@ const stats = {
 };
 
 let codigos = [];
+let nivelAtivo = "todos";
 let favoritos = lerFavoritos();
 
 const porTitulo = (a, b) => a.titulo.localeCompare(b.titulo, "pt-BR");
@@ -42,49 +35,19 @@ const COMPARADORES = {
 };
 
 function lerFavoritos() {
-  try {
-    const salvo = JSON.parse(localStorage.getItem(CHAVE_FAVORITOS) ?? "[]");
-    return new Set(Array.isArray(salvo) ? salvo.filter(Number.isInteger) : []);
-  } catch {
-    return new Set(); // JSON quebrado ou localStorage bloqueado: começa sem favoritos
-  }
+  const salvo = lerJSON(CHAVE_FAVORITOS, []);
+  return new Set(Array.isArray(salvo) ? salvo.filter(Number.isInteger) : []);
 }
 
 function salvarFavoritos() {
-  try {
-    localStorage.setItem(CHAVE_FAVORITOS, JSON.stringify([...favoritos]));
-  } catch {
-    // localStorage indisponível (modo privado, por exemplo): o site continua funcionando
-  }
-}
-
-async function buscarDados() {
-  let resposta;
-  try {
-    resposta = await fetch(URL_DADOS);
-  } catch {
-    throw new Error("sem acesso ao arquivo de dados (verifique a conexão ou abra o site pelo Live Server)");
-  }
-  if (!resposta.ok) {
-    throw new Error(`o servidor respondeu HTTP ${resposta.status}`);
-  }
-  let dados;
-  try {
-    dados = await resposta.json(); // texto JSON -> array de objetos
-  } catch {
-    throw new Error("o arquivo dados.json está com formato inválido");
-  }
-  if (!Array.isArray(dados) || dados.length === 0) {
-    throw new Error("o arquivo dados.json não trouxe uma lista de códigos");
-  }
-  return dados;
+  salvarJSON(CHAVE_FAVORITOS, [...favoritos]);
 }
 
 async function carregar() {
   campos.disabled = true;
   contador.textContent = "Carregando o catálogo…";
   try {
-    codigos = await buscarDados();
+    codigos = await carregarCodigos();
     preencherCategorias();
     campos.disabled = false;
     mostrar();
@@ -113,7 +76,7 @@ function preencherCategorias() {
 const normalizar = (texto) =>
   String(texto)
     .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "") // tira acentos: "recursão" também acha "recursao"
+    .replace(/[̀-ͯ]/g, "")
     .toLowerCase();
 
 function mostrar() {
@@ -130,9 +93,9 @@ function mostrar() {
       normalizar(`${c.titulo} ${c.linguagem} ${c.categoria} ${c.origem.criador} ${c.pistas.join(" ")}`).includes(busca)
     )
     .filter((c) => !categoria || c.categoria === categoria)
+    .filter((c) => nivelAtivo === "todos" || nivelDe(c) === nivelAtivo)
     .filter((c) => !soFavoritos || favoritos.has(c.id));
 
-  // filter devolve um array novo, então o sort não altera a lista original
   const visiveis = [...filtrados].sort(COMPARADORES[ordem] ?? porTitulo);
 
   lista.replaceChildren(...visiveis.map(criarCartao));
@@ -165,6 +128,8 @@ function criarCartao(codigo) {
 
   cartao.dataset.id = codigo.id;
   cartao.dataset.favorito = String(favorito);
+  cartao.dataset.nivel = nivelDe(codigo);
+  cartao.dataset.categoria = codigo.categoria;
   cartao.querySelector(".cartao-titulo").textContent = codigo.titulo;
   cartao.querySelector(".linguagem").textContent = codigo.linguagem;
   cartao.querySelector(".categoria").textContent = codigo.categoria;
@@ -182,6 +147,10 @@ function criarCartao(codigo) {
     pistas.append(item);
   }
 
+  cartao.querySelector(".nivel-selo").textContent = ROTULO_NIVEL[nivelDe(codigo)];
+  const detalhes = cartao.querySelector(".detalhes");
+  detalhes.setAttribute("aria-label", `Ver detalhes de ${codigo.titulo} (${codigo.linguagem})`);
+
   const botao = cartao.querySelector(".fav");
   botao.setAttribute("aria-pressed", String(favorito));
   botao.setAttribute("aria-label", `Favoritar ${codigo.titulo} (${codigo.linguagem})`);
@@ -190,6 +159,11 @@ function criarCartao(codigo) {
 }
 
 lista.addEventListener("click", (evento) => {
+  const botaoDetalhes = evento.target.closest(".detalhes");
+  if (botaoDetalhes) {
+    abrirDetalhes(Number(botaoDetalhes.closest(".cartao").dataset.id));
+    return;
+  }
   const botao = evento.target.closest(".fav");
   if (!botao) return;
   const id = Number(botao.closest(".cartao").dataset.id);
@@ -203,8 +177,53 @@ lista.addEventListener("click", (evento) => {
   (lista.querySelector(`[data-id="${id}"] .fav`) ?? lista).focus();
 });
 
+filtrosNivel.addEventListener("click", (evento) => {
+  const botao = evento.target.closest("button[data-nivel]");
+  if (!botao) return;
+  definirNivel(botao.dataset.nivel);
+  mostrar();
+});
+
+function definirNivel(nivel) {
+  nivelAtivo = nivel;
+  for (const botao of filtrosNivel.querySelectorAll("button[data-nivel]")) {
+    const ativo = botao.dataset.nivel === nivel;
+    botao.classList.toggle("ativo", ativo);
+    botao.setAttribute("aria-pressed", String(ativo));
+  }
+}
+
+// ---------- detalhes em <dialog>: src e alt trocados com setAttribute ----------
+
+function abrirDetalhes(id) {
+  const codigo = codigos.find((c) => c.id === id);
+  if (!codigo) return;
+  const imagem = dialogo.querySelector("img");
+  imagem.setAttribute("src", codigo.imagem);
+  imagem.setAttribute("alt", `Ilustração da linguagem ${codigo.linguagem}, usada no código "${codigo.titulo}"`);
+  dialogo.querySelector("#det-titulo").textContent = `${codigo.titulo} (${codigo.linguagem})`;
+  dialogo.querySelector("#det-meta").textContent =
+    `${codigo.categoria} · dificuldade ${codigo.dificuldade} de 5 · criada em ${codigo.origem.ano} por ${codigo.origem.criador}`;
+  dialogo.querySelector("#det-codigo").textContent = codigo.codigo;
+  dialogo.querySelector("#det-pistas").replaceChildren(
+    ...codigo.pistas.map((pista) => {
+      const item = document.createElement("li");
+      item.textContent = pista;
+      return item;
+    })
+  );
+  dialogo.showModal();
+}
+
+dialogo.addEventListener("click", (evento) => {
+  if (evento.target === dialogo) dialogo.close();
+});
+
 form.addEventListener("input", mostrar);
 form.addEventListener("submit", (evento) => evento.preventDefault());
-form.addEventListener("reset", () => setTimeout(mostrar)); // espera o formulário voltar ao padrão
+form.addEventListener("reset", () => {
+  definirNivel("todos");
+  setTimeout(mostrar);
+});
 
 carregar();

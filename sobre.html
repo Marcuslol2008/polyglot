@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,6 +21,8 @@
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/tema.js"></script>
+  <script type="module" src="js/app.js"></script>
 
   <script type="application/ld+json">
   {
@@ -33,7 +35,7 @@
         "description": "Regras de pontuação, conquistas e próximas etapas do PolyglotQuiz.",
         "url": "https://marcuslol2008.github.io/polyglot/sobre.html",
         "inLanguage": "pt-BR",
-        "dateModified": "2026-12-02",
+        "dateModified": "2026-12-03",
         "isPartOf": {
           "@type": "WebSite",
           "name": "PolyglotQuiz",
@@ -67,9 +69,19 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
-    <p class="site-name"><a href="index.html">Polyglot<span>Quiz</span></a></p>
+    <div class="topo">
+      <p class="site-name"><a href="index.html">Polyglot<span>Quiz</span></a></p>
+      <div class="acoes">
+        <button type="button" id="btn-menu" class="btn-menu" aria-expanded="false" aria-controls="menu" hidden>
+          <span aria-hidden="true">☰</span> Menu
+        </button>
+        <button type="button" id="btn-tema" class="btn-tema" aria-pressed="true" hidden>
+          Tema escuro
+        </button>
+      </div>
+    </div>
     <p class="tagline">O jogo do <strong>Adivinhe a Linguagem</strong>: veja o código, escolha a linguagem e suba no ranking.</p>
-    <nav class="main-nav" aria-label="Navegação principal">
+    <nav id="menu" class="main-nav" aria-label="Navegação principal">
       <ul>
         <li><a href="index.html">Início</a></li>
         <li><a href="index.html#desafio">Desafio</a></li>
@@ -103,8 +115,8 @@
       <section id="pontuacao">
         <h2>Como funciona a pontuação</h2>
         <p>
-          Quanto mais rápido o acerto, <em>mais pontos</em>. Esta é a regra planejada para a versão
-          com JavaScript.
+          Quanto mais rápido o acerto, <em>mais pontos</em>. Esta é a regra usada no quiz da
+          <a href="index.html#desafio">página inicial</a>.
         </p>
         <div class="table-wrap">
           <table>
@@ -165,7 +177,7 @@
       <ul class="aside-links">
         <li><a href="index.html#desafio">Jogar o desafio da rodada</a></li>
         <li><a href="linguagens.html#comparativo">Comparar as linguagens</a></li>
-        <li><a href="index.html#ranking">Ver o ranking de exemplo</a></li>
+        <li><a href="index.html#ranking">Ver o ranking</a></li>
       </ul>
     </aside>
   </div>
@@ -180,8 +192,8 @@
       <a href="index.html">Voltar para a página inicial</a>
     </p>
     <p>
-      PolyglotQuiz, projeto de HTML e CSS. Atualizado em
-      <time datetime="2026-12-02">2 de dezembro de 2026</time>.
+      PolyglotQuiz, projeto de HTML, CSS e JavaScript. Atualizado em
+      <time datetime="2026-12-03">3 de dezembro de 2026</time>.
     </p>
   </footer>
 </body>

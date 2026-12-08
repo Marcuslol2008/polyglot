@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="escuro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,9 @@
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/catalogo.js" defer></script>
+  <script src="js/tema.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/catalogo.js"></script>
 
   <script type="application/ld+json">
   {
@@ -34,7 +36,7 @@
         "description": "Catálogo com 15 trechos de código em 9 linguagens, com busca, filtro, ordenação e favoritos.",
         "url": "https://marcuslol2008.github.io/polyglot/catalogo.html",
         "inLanguage": "pt-BR",
-        "dateModified": "2026-12-02",
+        "dateModified": "2026-12-03",
         "isPartOf": {
           "@type": "WebSite",
           "name": "PolyglotQuiz",
@@ -82,9 +84,19 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
-    <p class="site-name"><a href="index.html">Polyglot<span>Quiz</span></a></p>
+    <div class="topo">
+      <p class="site-name"><a href="index.html">Polyglot<span>Quiz</span></a></p>
+      <div class="acoes">
+        <button type="button" id="btn-menu" class="btn-menu" aria-expanded="false" aria-controls="menu" hidden>
+          <span aria-hidden="true">☰</span> Menu
+        </button>
+        <button type="button" id="btn-tema" class="btn-tema" aria-pressed="true" hidden>
+          Tema escuro
+        </button>
+      </div>
+    </div>
     <p class="tagline">O jogo do <strong>Adivinhe a Linguagem</strong>: veja o código, escolha a linguagem e suba no ranking.</p>
-    <nav class="main-nav" aria-label="Navegação principal">
+    <nav id="menu" class="main-nav" aria-label="Navegação principal">
       <ul>
         <li><a href="index.html">Início</a></li>
         <li><a href="index.html#desafio">Desafio</a></li>
@@ -186,6 +198,12 @@
 
       <section id="codigos" aria-labelledby="titulo-codigos">
         <h2 id="titulo-codigos">Códigos</h2>
+        <div id="filtro-nivel" class="filtros" role="group" aria-label="Filtrar por nível de dificuldade">
+          <button type="button" data-nivel="todos" class="ativo" aria-pressed="true">Todos</button>
+          <button type="button" data-nivel="facil" aria-pressed="false">Fácil</button>
+          <button type="button" data-nivel="moderado" aria-pressed="false">Moderado</button>
+          <button type="button" data-nivel="dificil" aria-pressed="false">Difícil</button>
+        </div>
         <p id="contador" role="status" aria-live="polite"></p>
         <p id="erro" class="aviso aviso-erro" role="alert" hidden></p>
         <p id="vazio" class="aviso" hidden>
@@ -197,14 +215,30 @@
       <template id="tpl-codigo">
         <li class="cartao">
           <h3 class="cartao-titulo"></h3>
+          <p class="nivel-selo"></p>
           <p class="cartao-meta"><span class="linguagem"></span> · <span class="categoria"></span></p>
           <pre><code class="codigo"></code></pre>
           <ul class="pistas"></ul>
           <p class="origem"></p>
           <p class="nivel"></p>
-          <button type="button" class="fav" aria-pressed="false"></button>
+          <div class="cartao-acoes">
+            <button type="button" class="detalhes">Ver detalhes</button>
+            <button type="button" class="fav" aria-pressed="false"></button>
+          </div>
         </li>
       </template>
+
+      <dialog id="detalhe" aria-labelledby="det-titulo">
+        <img src="images/lang-python.svg" alt="" width="640" height="360">
+        <h3 id="det-titulo">Detalhes do código</h3>
+        <p id="det-meta"></p>
+        <pre><code id="det-codigo"></code></pre>
+        <h4>Pistas para reconhecer</h4>
+        <ul id="det-pistas"></ul>
+        <form method="dialog">
+          <button type="submit">Fechar</button>
+        </form>
+      </dialog>
 
     </main>
 
@@ -234,7 +268,7 @@
     </p>
     <p>
       PolyglotQuiz, projeto de HTML, CSS e JavaScript. Atualizado em
-      <time datetime="2026-12-02">2 de dezembro de 2026</time>.
+      <time datetime="2026-12-03">3 de dezembro de 2026</time>.
     </p>
   </footer>
 </body>

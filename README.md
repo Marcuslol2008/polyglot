@@ -48,7 +48,7 @@ Nesta etapa o site foi otimizado para buscadores e ganhou duas páginas novas, q
 
 Nesta etapa foi criada a página [Catálogo de códigos](catalogo.html), com link no menu de todas as páginas. Ela transforma o tema do projeto em dados: um arquivo JSON próprio, carregado e exibido com JavaScript, com os trechos de código que alimentam o quiz.
 
-- **`dados.json` válido** com 15 itens e 10 campos, incluindo number, boolean, array e objeto aninhado (descritos abaixo). Todos os trechos de código foram executados para conferir que funcionam.
+- **`dados.json` válido** com 15 itens e 11 campos, incluindo number, boolean, array e objeto aninhado (descritos abaixo). Todos os trechos de código foram executados para conferir que funcionam.
 - **Carregamento com `fetch` + `async/await`**, verificando `resposta.ok` e mostrando uma mensagem amigável na tela quando algo falha (arquivo não encontrado, erro do servidor, JSON inválido ou sem acesso ao arquivo).
 - **Renderização segura** com `<template>` + `textContent`. Nenhum dado do JSON entra na página como HTML, e o código não usa `innerHTML`.
 - **Busca por texto** (título, linguagem, categoria, criador e pistas, ignorando acentos), **filtro por categoria** (o `select` é gerado a partir dos dados) e **ordenação** por título, linguagem, dificuldade, tempo médio ou ano da linguagem.
@@ -72,6 +72,7 @@ O arquivo é uma lista (array) de objetos. Cada objeto descreve um trecho de có
 | `recursivo` | boolean | `true` se o trecho usa recursão. |
 | `pistas` | array de strings | Detalhes da sintaxe que ajudam a identificar a linguagem. |
 | `origem` | objeto | Dados da linguagem: `ano` (number) e `criador` (string). |
+| `imagem` | string | Caminho da ilustração da linguagem (`images/lang-*.svg`), usada no `<dialog>` de detalhes (Atividade 4). |
 | `codigo` | string | O trecho de código, com `\n` nas quebras de linha. |
 
 Exemplo de um item:
@@ -87,6 +88,7 @@ Exemplo de um item:
   "recursivo": true,
   "pistas": ["Dois-pontos no fim da linha e recuo marcando o bloco", "Palavras-chave em inglês: def, return, if e else"],
   "origem": { "ano": 1991, "criador": "Guido van Rossum" },
+  "imagem": "images/lang-python.svg",
   "codigo": "def fatorial(n):\n    return 1 if n <= 1 else n * fatorial(n - 1)"
 }
 ```
@@ -94,4 +96,71 @@ Exemplo de um item:
 ### Validação W3C
 
 ![Resultado da validação da página 'catalogo' no W3C Nu Html Checker, sem erros](prints/validador-catalogo.png)
+
+## Atividade 4 — Site Integrado e Interativo
+
+Nesta etapa as três atividades anteriores foram unidas em um só site: o mesmo cabeçalho, menu, tema e rodapé em todas as páginas, e o `dados.json` da Atividade 3 passou a alimentar o catálogo, o `<dialog>` de detalhes e o quiz jogável da página inicial. A regra do projeto é **o estado mora no atributo e o visual mora no CSS**: o JavaScript só troca o valor de `aria-expanded`, `aria-pressed`, `data-tema`, `data-nivel`, `hidden` e `aria-invalid`.
+
+### Estrutura do projeto
+
+| Arquivo | Papel |
+|---|---|
+| `index.html`, `linguagens.html`, `sobre.html`, `catalogo.html` | Estrutura e conteúdo (4 páginas com o mesmo menu e `aria-current`) |
+| `css/style.css` | Variáveis, tema claro/escuro, grid responsivo e estados por atributo |
+| `js/tema.js` | Aplica o tema salvo antes de a página aparecer (evita piscar) |
+| `js/app.js` | Menu, botão de tema e validação de formulários (todas as páginas) |
+| `js/catalogo.js` | Catálogo: busca, filtros, favoritos e `<dialog>` |
+| `js/quiz.js` | Funcionalidade extra: quiz, ranking e conquistas |
+| `js/util.js` | Funções compartilhadas: `fetch` do JSON, `localStorage` e nível de dificuldade |
+| `dados.json`, `images/` | Dados e ilustrações |
+
+Todo o HTML, CSS e JavaScript ficam em arquivos separados, sem `onclick` nem `style` inline. Os scripts entram no `<head>` com `type="module"` (que já é adiado).
+
+### Requisitos da atividade
+
+- **Site com 3 ou mais páginas e menu com `aria-current`:** 4 páginas (Início, Linguagens, Catálogo e Sobre) com o mesmo menu. A página atual tem `aria-current="page"`.
+- **Menu responsivo com `aria-expanded` e `hidden`:** no celular o botão **Menu** liga e desliga o atributo `hidden` do `<nav>` e troca `aria-expanded`. O botão é ligado ao menu por `aria-controls`, a tecla Esc fecha o menu e tocar em um link também. No computador o menu fica sempre aberto. Sem JavaScript o menu fica visível e o botão nem aparece. Sem bibliotecas.
+- **Tema claro/escuro com variáveis CSS e `data-tema`:** todas as cores são variáveis em `:root`. O atributo `data-tema` no `<html>` troca os valores (`[data-tema="claro"]`), e o botão de tema atualiza `aria-pressed`. A escolha fica salva no `localStorage` (`polyglotquiz:tema`) e vale para todas as páginas.
+- **Cards do JSON com `data-*` e filtros por `dataset`:** cada cartão do catálogo tem `data-id`, `data-nivel` (`facil`, `moderado` ou `dificil`, calculado a partir da dificuldade), `data-categoria` e `data-favorito`. Os botões **Todos / Fácil / Moderado / Difícil** têm `data-nivel`, usam um único ouvinte (delegação com `closest`) e marcam o ativo com a classe `ativo` e `aria-pressed`. O CSS destaca `.cartao[data-nivel="dificil"]` com contorno vermelho. Os filtros se combinam com a busca, a categoria e os favoritos da Atividade 3.
+- **Detalhe em `<dialog>` com `src` e `alt` por `setAttribute`:** o botão **Ver detalhes** abre o `<dialog>` com `showModal()`. O JavaScript troca `src` e `alt` da imagem com `setAttribute`, além do título, do código e das pistas (sempre com `textContent`). Fecha com Esc, com o botão **Fechar** (`method="dialog"`) ou clicando no fundo.
+- **Formulário com `required`, `pattern`, `min`/`minlength`, `aria-invalid` e mensagens na tela:** o formulário de contato tem `novalidate`, e a validação é feita pelos próprios atributos com `checkValidity()` e `validity`. Regras: nome com `required`, `minlength="3"`, `maxlength="60"` e `pattern` (só letras e espaços); e-mail com `type="email"`; perfil do GitHub com `type="url"` e `pattern`; linguagem em `select required`; quantidade de linguagens com `type="number"`, `min="1"` e `max="50"`; mensagem com `minlength="10"` e `maxlength="500"`. Cada campo inválido recebe `aria-invalid="true"` e uma mensagem logo abaixo, ligada por `aria-describedby`. O resumo aparece em um `<output aria-live="polite">`, e o foco vai para o primeiro campo com erro. Com os dados válidos, `FormData` vira um objeto e é salvo como JSON no `localStorage`. Como o site é estático, essa validação ajuda quem usa o site, mas **não substitui a validação no servidor**.
+- **Acessibilidade:** link "Pular para o conteúdo", `lang`, foco visível, controles nativos (botões, `<dialog>`, `<form>`) que funcionam com o teclado, `aria-live` nas mensagens, `aria-pressed` e `aria-expanded` para o estado e contraste conferido nos dois temas.
+- **Publicação:** GitHub Pages, em [https://marcuslol2008.github.io/polyglot/](https://marcuslol2008.github.io/polyglot/).
+
+### Funcionalidade extra: quiz jogável com ranking e conquistas
+
+O quiz que era só uma ideia na Atividade 1 agora funciona na seção **Desafio da rodada** da página inicial (`js/quiz.js`):
+
+- Cada partida sorteia **5 códigos** do `dados.json` e mostra **4 opções** de linguagem (a certa e 3 sorteadas).
+- O tempo de cada resposta é medido e vira pontos pela tabela da página [Sobre](sobre.html#pontuacao): até 5 s vale 100, até 10 s vale 70, até 20 s vale 40, depois disso 10, e erro vale 0.
+- Ao acertar ou errar, o jogo mostra o resultado (com uma dica da sintaxe quando erra) e libera o próximo código.
+- No fim, o jogador salva o nome e a pontuação no **ranking**, guardado no `localStorage` (`polyglotquiz:ranking`) e mostrado na tabela do **Top 5**. Os nomes de exemplo ficam até serem superados.
+- As **4 conquistas** (Primeiro passo, Relâmpago, Funcional e Mente aberta) são desbloqueadas de verdade e ficam salvas (`polyglotquiz:conquistas`). O estado aparece em `data-conquistada` e o CSS reage a ele.
+
+### Imagens
+
+**Tema escuro e tema claro** (mesma página, só muda `data-tema`)
+
+![Catálogo no tema escuro](prints/a4-tema-escuro.png)
+![Catálogo no tema claro](prints/a4-tema-claro.png)
+
+**Filtro por nível com `data-nivel` (Difícil)**
+
+![Catálogo filtrado pelo nível difícil](prints/a4-filtro-dificil.png)
+
+**`<dialog>` com `src` e `alt` dinâmicos**
+
+![Janela de detalhes aberta com a ilustração da linguagem](prints/a4-dialog.png)
+
+**Menu no celular (`aria-expanded` e `hidden`)**
+
+![Menu aberto no celular](prints/a4-menu-celular.png)
+
+**Formulário com validação por atributos**
+
+![Formulário com mensagens de erro e campos destacados com aria-invalid](prints/a4-formulario.png)
+
+**Quiz jogável**
+
+![Quiz com um código misterioso e quatro opções](prints/a4-quiz.png)
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Ilustração da linguagem Python">
+  <rect width="640" height="360" rx="18" fill="#3776ab"/>
+  <rect x="24" y="24" width="592" height="312" rx="12" fill="#000" fill-opacity="0.28"/>
+  <circle cx="52" cy="50" r="7" fill="#ff5f56"/><circle cx="76" cy="50" r="7" fill="#ffbd2e"/><circle cx="100" cy="50" r="7" fill="#27c93f"/>
+  <text x="48" y="130" font-family="Courier New, monospace" font-size="26" fill="#ffd43b"><tspan x="48" dy="0">def f(n):</tspan><tspan x="48" dy="34">    return n</tspan></text>
+  <text x="592" y="318" text-anchor="end" font-family="Arial, sans-serif" font-size="44" font-weight="700" fill="#ffd43b">Python</text>
+</svg>
